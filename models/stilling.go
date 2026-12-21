@@ -1,5 +1,7 @@
 package models
 
+import "time"
+
 /*
  * Copyright (c) 2023-2026 Norwegian University of Science and Technology
  */
@@ -18,12 +20,12 @@ type Stilling struct {
 	ID                int64                `json:"id"`
 	Stillingsnavn     string               `json:"stillingsnavn"`
 	Stillingskode     int64                `json:"stillingskode"`
-	KodeKnytningStart int64                `json:"kodeKnytningStart"`
-	KodeKnytningSlutt int64                `json:"kodeKnytningSlutt"`
+	KodeKnytningStart time.Time            `json:"kodeKnytningStart"`
+	KodeKnytningSlutt time.Time            `json:"kodeKnytningSlutt"`
 	Stillingstittel   string               `json:"stillingstittel"`
 	OrganisasjonID    int64                `json:"organisasjon_id"`
-	OrgKnytningStart  int64                `json:"orgKnytningStart"`
-	OrgKnytningSlutt  int64                `json:"orgKnytningSlutt"`
+	OrgKnytningStart  time.Time            `json:"orgKnytningStart"`
+	OrgKnytningSlutt  time.Time            `json:"orgKnytningSlutt"`
 	Yrkeskode         string               `json:"yrkeskode"`
 	Yrkeskodetekst    string               `json:"yrkeskodetekst"`
 	Bistilling        bool                 `json:"bistilling"`
