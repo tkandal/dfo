@@ -23,12 +23,18 @@ func (d Date) MarshalJSON() ([]byte, error) {
 }
 
 func (d *Date) UnmarshalJSON(v []byte) error {
+	var err error
 	var s string
-	if err := json.Unmarshal(v, &s); err != nil {
+	if err = json.Unmarshal(v, &s); err != nil {
 		d.Valid = false
 		return err
 	}
-	t, err := time.Parse(dateFormat, s)
+	var t time.Time
+	if len(s) > 0 {
+		t, err = time.Parse(dateFormat, s)
+	} else {
+		t = time.Time{}
+	}
 	d.Valid = err == nil
 	d.Time = t
 	return err
