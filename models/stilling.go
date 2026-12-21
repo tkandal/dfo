@@ -1,10 +1,32 @@
 package models
 
-import "time"
+import (
+	"time"
+)
 
 /*
  * Copyright (c) 2023-2026 Norwegian University of Science and Technology
  */
+
+const (
+	dateFormat = "2006-01-02"
+)
+
+type Date struct {
+	Valid bool
+	Time  time.Time
+}
+
+func (d Date) MarshalJSON() ([]byte, error) {
+	return []byte(d.Time.Format(dateFormat)), nil
+}
+
+func (d *Date) UnmarshalJSON(v []byte) error {
+	var err error
+	d.Time, err = time.Parse(dateFormat, string(v))
+	d.Valid = err == nil
+	return err
+}
 
 // StillingResponse is returned when fetching positions from DFO/SAP REST-API.
 type StillingResponse struct {
@@ -20,12 +42,12 @@ type Stilling struct {
 	ID                int64                `json:"id"`
 	Stillingsnavn     string               `json:"stillingsnavn"`
 	Stillingskode     int64                `json:"stillingskode"`
-	KodeKnytningStart time.Time            `json:"kodeKnytningStart"`
-	KodeKnytningSlutt time.Time            `json:"kodeKnytningSlutt"`
+	KodeKnytningStart Date                 `json:"kodeKnytningStart"`
+	KodeKnytningSlutt Date                 `json:"kodeKnytningSlutt"`
 	Stillingstittel   string               `json:"stillingstittel"`
 	OrganisasjonID    int64                `json:"organisasjon_id"`
-	OrgKnytningStart  time.Time            `json:"orgKnytningStart"`
-	OrgKnytningSlutt  time.Time            `json:"orgKnytningSlutt"`
+	OrgKnytningStart  Date                 `json:"orgKnytningStart"`
+	OrgKnytningSlutt  Date                 `json:"orgKnytningSlutt"`
 	Yrkeskode         string               `json:"yrkeskode"`
 	Yrkeskodetekst    string               `json:"yrkeskodetekst"`
 	Bistilling        bool                 `json:"bistilling"`
@@ -41,8 +63,8 @@ func (s *Stilling) String() string {
 // Innehaver is a person that has a given position.
 type Innehaver struct {
 	InnehaverAnsattnr  string `json:"innehaverAnsattnr"`
-	InnehaverStartdato string `json:"innehaverStartdato"`
-	InnehaverSluttdato string `json:"innehaverSluttdato"`
+	InnehaverStartdato Date   `json:"innehaverStartdato"`
+	InnehaverSluttdato Date   `json:"innehaverSluttdato"`
 }
 
 func (i *Innehaver) String() string {
@@ -52,8 +74,8 @@ func (i *Innehaver) String() string {
 // StillingsKategori is a position category from DFØ/SAP REST-API.
 type StillingsKategori struct {
 	StillingskatID        int64  `json:"stillingskatId"`
-	StillingskatStartdato string `json:"stillingskatStartdato"`
-	StillingskatSluttdato string `json:"stillingskatSluttdato"`
+	StillingskatStartdato Date   `json:"stillingskatStartdato"`
+	StillingskatSluttdato Date   `json:"stillingskatSluttdato"`
 	StillingskatBetegn    string `json:"stillingskatBetegn"`
 }
 
@@ -65,8 +87,8 @@ func (s *StillingsKategori) String() string {
 type Finansiering struct {
 	FinansieringstypeID     int64  `json:"finansieringstypeId"`
 	Finansieringskode       string `json:"finansieringskode"`
-	FinansieringStartdato   string `json:"finansieringStartdato"`
-	FinansieringSluttdato   string `json:"finansieringSluttdato"`
+	FinansieringStartdato   Date   `json:"finansieringStartdato"`
+	FinansieringSluttdato   Date   `json:"finansieringSluttdato"`
 	Finansieringsbetegnelse string `json:"finansieringsbetegnelse"`
 	Finansieringsprosent    string `json:"finansieringsprosent"`
 }
