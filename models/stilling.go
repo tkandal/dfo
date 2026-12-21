@@ -1,6 +1,7 @@
 package models
 
 import (
+	"encoding/json"
 	"time"
 )
 
@@ -22,9 +23,14 @@ func (d Date) MarshalJSON() ([]byte, error) {
 }
 
 func (d *Date) UnmarshalJSON(v []byte) error {
-	var err error
-	d.Time, err = time.Parse(dateFormat, string(v))
+	var s string
+	if err := json.Unmarshal(v, &s); err != nil {
+		d.Valid = false
+		return err
+	}
+	t, err := time.Parse(dateFormat, s)
 	d.Valid = err == nil
+	d.Time = t
 	return err
 }
 
