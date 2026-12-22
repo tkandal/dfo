@@ -102,7 +102,7 @@ type Finansiering struct {
 	FinansieringStartdato   Date   `json:"finansieringStartdato"`
 	FinansieringSluttdato   Date   `json:"finansieringSluttdato"`
 	Finansieringsbetegnelse string `json:"finansieringsbetegnelse"`
-	Finansieringsprosent    string `json:"finansieringsprosent"`
+	Finansieringsprosent    any    `json:"finansieringsprosent"`
 }
 
 func (f *Finansiering) String() string {
